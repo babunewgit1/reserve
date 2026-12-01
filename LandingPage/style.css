@@ -315,3 +315,476 @@
       width: min(300px, calc(100% + 2px));
    }
 }
+
+/* Reserve results */
+.reserve-results {
+   margin-top: 30px;
+   color: #1e1e1e;
+   container-type: inline-size;
+}
+
+.reserve-results[hidden],
+.reserve-results [hidden] {
+   display: none;
+}
+
+.reserve-results__grid {
+   display: grid;
+   grid-template-columns: minmax(0, 1fr);
+   gap: 20px;
+}
+
+.deal-card {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   overflow: hidden;
+   background: #fff;
+   border: 1px solid rgba(30, 30, 30, 0.2);
+   border-radius: 10px;
+}
+
+.deal-card__media {
+   position: relative;
+   height: 251px;
+   margin: -1px -1px 0;
+   overflow: hidden;
+   background: #eaeaea;
+   border-radius: 10px 10px 0 0;
+}
+
+.deal-card__track {
+   display: flex;
+   height: 100%;
+   transition: transform 0.4s ease;
+}
+
+.deal-card__track img {
+   display: block;
+   flex: 0 0 100%;
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   .deal-card__track {
+      transition: none;
+   }
+}
+
+.deal-card__badge {
+   position: absolute;
+   top: 13px;
+   left: 11px;
+   display: flex;
+   align-items: center;
+   height: 35px;
+   padding: 0 14px;
+   background: #1e1e1e;
+   border-radius: 10px;
+   font-size: 15px;
+   font-weight: 600;
+   letter-spacing: 0.9px;
+   color: #ff5d47;
+   text-transform: uppercase;
+   white-space: nowrap;
+}
+
+/* Whole card links to Deal Details; arrows sit above the link */
+.deal-card__link {
+   position: absolute;
+   inset: 0;
+   z-index: 1;
+   border-radius: inherit;
+}
+
+.deal-card__link:focus-visible {
+   outline: 2px solid #ff5d47;
+   outline-offset: 2px;
+}
+
+.deal-card__arrow {
+   position: absolute;
+   z-index: 2;
+   top: 108px;
+   width: 36px;
+   height: 36px;
+   padding: 0;
+   background: url("assets/arrow-circle-right.svg") no-repeat center / 36px 36px;
+   border: 0;
+   cursor: pointer;
+}
+
+.deal-card__arrow--prev {
+   left: 11px;
+   background-image: url("assets/arrow-circle-left.svg");
+}
+
+.deal-card__arrow--next {
+   right: 9px;
+}
+
+.deal-card__arrow span {
+   display: block;
+   width: 24px;
+   height: 24px;
+   margin: auto;
+   background: #1e1e1e;
+   -webkit-mask: url("assets/arrow.png") no-repeat center / 24px 24px;
+   mask: url("assets/arrow.png") no-repeat center / 24px 24px;
+   transform: rotate(-90deg);
+}
+
+.deal-card__arrow--prev span {
+   transform: rotate(90deg);
+}
+
+.deal-card__counter {
+   position: absolute;
+   right: 11px;
+   bottom: 10px;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 50px;
+   height: 35px;
+   padding: 0 8px;
+   background: rgba(30, 30, 30, 0.29);
+   border: 1px solid #fff;
+   border-radius: 10px;
+   font-size: 15px;
+   font-weight: 700;
+   letter-spacing: 0.9px;
+   color: #fff;
+}
+
+.deal-card__body {
+   display: flex;
+   flex: 1;
+   flex-direction: column;
+   padding: 20px 20px 22px;
+}
+
+.deal-route {
+   display: grid;
+   grid-template-columns: 1fr minmax(60px, 147px) 1fr;
+   gap: 10px;
+}
+
+.deal-route__end {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   min-width: 0;
+}
+
+.deal-route__end--to {
+   align-items: flex-end;
+   text-align: right;
+}
+
+.deal-route__code {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   min-width: 80px;
+   height: 30px;
+   padding: 0 10px;
+   background: #eaeaea;
+   border-radius: 10px;
+   font-size: 16px;
+   font-weight: 700;
+}
+
+.deal-route__city {
+   margin-top: 10px;
+   font-size: 20px;
+   font-weight: 700;
+   line-height: 20px;
+}
+
+.deal-route__region {
+   margin-top: 10px;
+   font-size: 16px;
+   line-height: 20px;
+}
+
+.deal-route__middle {
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+
+.deal-route__duration {
+   margin-top: 3px;
+   font-size: 16px;
+   font-weight: 700;
+   line-height: 21px;
+   white-space: nowrap;
+}
+
+.deal-route__path {
+   position: relative;
+   display: flex;
+   justify-content: center;
+   width: 100%;
+   margin-top: 13px;
+}
+
+.deal-route__path::before {
+   content: "";
+   position: absolute;
+   top: 50%;
+   right: 0;
+   left: 0;
+   border-top: 2px dashed #c6c6c6;
+}
+
+.deal-route__path img {
+   position: relative;
+   box-sizing: content-box;
+   width: 22px;
+   height: 22px;
+   padding: 9px;
+   background: url("assets/airplane-circle.svg") no-repeat center / 40px 40px;
+}
+
+.deal-card__date {
+   display: flex;
+   align-items: center;
+   gap: 14px;
+   height: 50px;
+   margin-top: 23px;
+   padding: 0 10px 0 22px;
+   background: #eaeaea;
+   border-radius: 10px;
+   font-size: 16px;
+   font-weight: 700;
+}
+
+.deal-card__flexible {
+   display: flex;
+   align-items: center;
+   height: 30px;
+   margin-left: auto;
+   padding: 0 14px;
+   background: #fff;
+   border-radius: 10px;
+   font-size: 15px;
+   text-transform: uppercase;
+}
+
+.deal-card__aircraft {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   margin: 18px 0 0;
+   font-size: 18px;
+   font-weight: 700;
+}
+
+.deal-card__specs {
+   align-self: flex-start;
+   margin: 13px 0 0;
+   padding: 8px 20px;
+   border: 1px solid #cdd0d3;
+   border-radius: 10px;
+   font-size: 15px;
+   line-height: 17px;
+   white-space: pre-wrap;
+}
+
+.deal-card__note {
+   display: flex;
+   gap: 10px;
+   margin: 13px 0 12px;
+}
+
+.deal-card__note-icon {
+   display: flex;
+   flex-shrink: 0;
+   align-items: center;
+   justify-content: center;
+   width: 40px;
+   height: 40px;
+   background: url("assets/user-circle.svg") no-repeat center / 40px 40px;
+}
+
+.deal-card__note p {
+   display: flex;
+   flex-direction: column;
+   gap: 4px;
+   margin: 2px 0 0;
+   font-size: 15px;
+}
+
+.deal-card__note strong {
+   font-size: 18px;
+}
+
+.deal-card__price {
+   display: flex;
+   align-items: baseline;
+   flex-wrap: wrap;
+   gap: 10px;
+   margin: 22px 0 14px;
+   font-size: 15px;
+   line-height: 19px;
+}
+
+.deal-card__price strong {
+   font-size: 30px;
+   font-weight: 700;
+   line-height: 30px;
+   color: #ff5d47;
+}
+
+.deal-card__button,
+.reserve-results__empty-button {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   height: 50px;
+   padding: 0 20px;
+   border: 1px solid #ff5d47;
+   border-radius: 10px;
+   color: #1e1e1e;
+   font-weight: 800;
+   text-align: center;
+   text-decoration: none;
+   text-transform: uppercase;
+   transition: background-color 0.2s ease;
+}
+
+.deal-card__button {
+   margin-top: auto;
+   background: #fff;
+   font-size: 18px;
+}
+
+.deal-card:hover .deal-card__button,
+.reserve-results__empty-button:hover {
+   background: #fff1ee;
+}
+
+.deal-card--paid .deal-card__button {
+   background: #ff5d47;
+   color: #fff;
+}
+
+.deal-card--paid:hover .deal-card__button {
+   background: #e0573f;
+}
+
+.reserve-results__empty {
+   position: relative;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   box-sizing: border-box;
+   min-height: 400px;
+   padding: 78px 20px 40px;
+   overflow: hidden;
+   border: 1px solid #bfbfbf;
+   border-radius: 10px;
+   text-align: center;
+   isolation: isolate;
+}
+
+.reserve-results__empty::before,
+.reserve-results__empty::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   z-index: -1;
+}
+
+.reserve-results__empty::before {
+   background: url("assets/no-results-bg.png") no-repeat 0 88.3% / 100% 254.83%;
+   opacity: 0.5;
+}
+
+.reserve-results__empty::after {
+   background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.7) 46%,
+      rgba(255, 255, 255, 0.355) 72.6%,
+      rgba(255, 255, 255, 0) 100%
+   );
+}
+
+.reserve-results__empty-title {
+   margin: 0;
+   font-size: 30px;
+   font-weight: 700;
+   line-height: 30px;
+   letter-spacing: 1.8px;
+   text-transform: uppercase;
+}
+
+.reserve-results__empty-text {
+   max-width: 933px;
+   margin: 28px 0 0;
+   font-size: 18px;
+   line-height: 28px;
+}
+
+.reserve-results__empty-button {
+   margin-top: 30px;
+   padding: 0 31px;
+   background: transparent;
+   font-size: 17px;
+   letter-spacing: 1.7px;
+}
+
+/* Columns follow the container width, not the viewport */
+@container (min-width: 720px) {
+   .reserve-results__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+   }
+}
+
+@container (min-width: 1080px) {
+   .reserve-results__grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 31px 30px;
+   }
+}
+
+@container (max-width: 640px) {
+   .deal-card__body {
+      padding: 16px 14px 18px;
+   }
+
+   .deal-route__city {
+      font-size: 17px;
+   }
+
+   .deal-card__button {
+      font-size: 15px;
+   }
+
+   .reserve-results__empty {
+      min-height: 0;
+      padding: 48px 16px;
+   }
+
+   .reserve-results__empty-title {
+      font-size: 22px;
+      line-height: 28px;
+   }
+
+   .reserve-results__empty-text {
+      font-size: 16px;
+      line-height: 24px;
+   }
+
+   .reserve-results__empty-button {
+      height: auto;
+      min-height: 50px;
+      padding: 10px 20px;
+      font-size: 15px;
+   }
+}
